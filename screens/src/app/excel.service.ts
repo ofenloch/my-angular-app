@@ -15,7 +15,7 @@ export class ExcelService {
     worksheet.addRow(headers);
     // Add data
     data.forEach((item) => {
-      const row = [];
+      const row: any[] = [];
       headers.forEach((header) => {
         row.push(item[header]);
       });
