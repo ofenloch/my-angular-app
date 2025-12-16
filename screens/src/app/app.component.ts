@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-
+import { ExcelComponent } from './excel/excel.component';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet],
