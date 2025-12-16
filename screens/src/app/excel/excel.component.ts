@@ -7,7 +7,7 @@ import { ExcelService } from '../excel.service';
     <button (click)="exportToExcel()">Export to Excel</button>
   `,
 })
-export class ExcelExampleComponent {
+export class ExcelComponent {
   data = [
     { Name: 'John Doe', Age: 30, City: 'New York' },
     { Name: 'Jane Smith', Age: 25, City: 'San Francisco' },
