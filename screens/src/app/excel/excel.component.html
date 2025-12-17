@@ -33,6 +33,15 @@
       >
         {{ isLoading ? 'Processing...' : 'Import Excel' }}
       </button>
+      
+      <button 
+        (click)="loadFromAssets()" 
+        [disabled]="isLoading"
+        class="btn btn-secondary"
+        aria-label="Load template employees file from assets"
+      >
+        {{ isLoading ? 'Loading...' : 'Load Template' }}
+      </button>
     </div>
   </section>
   

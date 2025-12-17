@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
 import { ExcelService } from '../excel.service';
 
 @Component({
@@ -24,7 +25,7 @@ export class ExcelComponent {
   editMode = false;
   editedCells: Set<string> = new Set();
   
-  constructor(private excelService: ExcelService) {}
+  constructor(private excelService: ExcelService, private http: HttpClient) {}
   
   exportToExcel(): void {
     this.excelService.generateExcel(this.data, 'user_data');
@@ -68,6 +69,41 @@ export class ExcelComponent {
     this.errorMessage = null;
     this.editMode = false;
     this.editedCells.clear();
+  }
+  
+  /**
+   * Load XLSX file from assets folder
+   */
+  async loadFromAssets(): Promise<void> {
+    this.isLoading = true;
+    this.errorMessage = null;
+    
+    try {
+      const blob = await this.http.get('assets/template_employees.xlsx', { responseType: 'blob' }).toPromise();
+      
+      if (!blob) {
+        throw new Error('File not found');
+      }
+      
+      const arrayBuffer = await blob.arrayBuffer();
+      const file = new File([arrayBuffer], 'template_employees.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      
+      this.importedData = await this.excelService.readExcel(file);
+      this.importedHeaders = this.importedData.length > 0 
+        ? Object.keys(this.importedData[0]) 
+        : [];
+      this.selectedFile = file;
+      this.editMode = false;
+      this.editedCells.clear();
+    } catch (error) {
+      this.errorMessage = error instanceof Error 
+        ? error.message 
+        : 'Failed to load template file';
+      this.importedData = [];
+      this.importedHeaders = [];
+    } finally {
+      this.isLoading = false;
+    }
   }
   
   /**
