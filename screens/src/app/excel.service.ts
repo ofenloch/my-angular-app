@@ -6,13 +6,21 @@ import { saveAs } from 'file-saver';
   providedIn: 'root',
 })
 export class ExcelService {
-  constructor() {}
+
+  constructor() { }
+  
   generateExcel(data: any[], fileName: string): void {
+    // The generateExcel method in your ExcelService takes an array of objects (data) and 
+    // a string (fileName), and generates an Excel (.xlsx) file from that data, which is 
+    // then automatically downloaded to the user's browser.
     const workbook = new ExcelJS.Workbook();
     const worksheet = workbook.addWorksheet('Sheet 1');
     // Add headers
     const headers = Object.keys(data[0]);
-    worksheet.addRow(headers);
+    const headerRow = worksheet.addRow(headers);
+    headerRow.eachCell((cell) => {
+      cell.font = { bold: true };
+    });
     // Add data
     data.forEach((item) => {
       const row: any[] = [];
@@ -26,5 +34,6 @@ export class ExcelService {
       const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
       saveAs(blob, `${fileName}.xlsx`);
     });
-  }
+  } // generateExcel
+
 }
