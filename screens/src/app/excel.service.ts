@@ -1,7 +1,18 @@
 import { Injectable } from '@angular/core';
 import * as ExcelJS from 'exceljs';
 import { saveAs } from 'file-saver';
-
+/**
+ * Pacakge file-saver (https://github.com/eligrey/FileSaver.js) is used to save files on the client-side.
+ * Since it is a JavaScript library, you need to install its type definitions separately using file
+ * 
+ *       screens/types/file-saver/index.d.ts
+ * 
+ * and (after having created the file) executing the comand 
+ * 
+ *       npm install --save-dev @types/file-saver
+ * 
+ * The file screens/types/file-saver/index.d.ts should contain only (?) the following line "declare module 'file-saver';"
+ */
 @Injectable({
   providedIn: 'root',
 })
