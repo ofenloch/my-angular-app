@@ -20,6 +20,54 @@ export class ExcelService {
 
   constructor() { }
   
+  /**
+   * Reads an uploaded Excel file and extracts data
+   * @param file - The Excel file to read
+   * @returns Promise resolving to array of row objects
+   */
+  readExcel(file: File): Promise<any[]> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      
+      reader.onload = async (e) => {
+        try {
+          const arrayBuffer = e.target?.result as ArrayBuffer;
+          // Convert ArrayBuffer to Uint8Array for ExcelJS compatibility
+          const uint8Array = new Uint8Array(arrayBuffer);
+          const workbook = new ExcelJS.Workbook();
+          await workbook.xlsx.load(uint8Array as any);
+          
+          const worksheet = workbook.worksheets[0];
+          if (!worksheet) {
+            reject(new Error('No worksheet found in file'));
+            return;
+          }
+          
+          const data: any[] = [];
+          
+          worksheet.eachRow((row, rowNumber) => {
+            if (rowNumber === 1) return;
+            
+            const rowData: any = {};
+            row.eachCell((cell, colNumber) => {
+              const headerCell = worksheet.getCell(1, colNumber);
+              const headerValue = String(headerCell.value || `Column ${colNumber}`);
+              rowData[headerValue] = cell.value;
+            });
+            data.push(rowData);
+          });
+          
+          resolve(data);
+        } catch (error) {
+          reject(new Error(`Failed to parse Excel file: ${error}`));
+        }
+      };
+      
+      reader.onerror = () => reject(new Error('Failed to read file'));
+      reader.readAsArrayBuffer(file);
+    });
+  }
+  
   generateExcel(data: any[], fileName: string): void {
     // The generateExcel method in your ExcelService takes an array of objects (data) and 
     // a string (fileName), and generates an Excel (.xlsx) file from that data, which is 

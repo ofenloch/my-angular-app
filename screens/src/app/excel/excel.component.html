@@ -1,1 +1,76 @@
-<p>excel works!</p>
+<div class="excel-container">
+  <h2>Excel Tools</h2>
+  
+  <section class="excel-section">
+    <h3>Export Data</h3>
+    <p class="section-description">Export sample data to an Excel file</p>
+    <button 
+      (click)="exportToExcel()" 
+      class="btn btn-primary"
+      aria-label="Export sample data to Excel file"
+    >
+      Export to Excel
+    </button>
+  </section>
+  
+  <section class="excel-section">
+    <h3>Import Data</h3>
+    <p class="section-description">Upload an Excel file to view its contents</p>
+    
+    <div class="import-controls">
+      <input 
+        type="file" 
+        accept=".xlsx,.xls"
+        (change)="onFileSelected($event)"
+        aria-label="Upload Excel file"
+        class="file-input"
+      />
+      <button 
+        (click)="importFromExcel()" 
+        [disabled]="!selectedFile || isLoading"
+        class="btn btn-secondary"
+        aria-label="Import and process selected Excel file"
+      >
+        {{ isLoading ? 'Processing...' : 'Import Excel' }}
+      </button>
+    </div>
+  </section>
+  
+  <div *ngIf="errorMessage" class="error-message" role="alert">
+    <strong>Error:</strong> {{ errorMessage }}
+  </div>
+  
+  <section *ngIf="importedData && importedData.length > 0" class="excel-section">
+    <h3>Imported Data ({{ importedData.length }} rows)</h3>
+    
+    <button 
+      (click)="clearImportedData()" 
+      class="btn btn-tertiary"
+      aria-label="Clear imported data"
+    >
+      Clear Data
+    </button>
+    
+    <div class="table-wrapper">
+      <table class="data-table" aria-label="Imported Excel data">
+        <thead>
+          <tr>
+            <th *ngFor="let header of importedHeaders" scope="col">
+              {{ header }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of importedData; let i = index" [attr.aria-rowindex]="i + 2">
+            <td *ngFor="let header of importedHeaders">{{ row[header] }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+  <section *ngIf="selectedFile && importedData.length === 0 && !errorMessage && !isLoading" class="empty-state">
+    <p>File selected: <strong>{{ selectedFile.name }}</strong></p>
+    <p>Click "Import Excel" to process the file.</p>
+  </section>
+</div>
