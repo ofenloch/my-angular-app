@@ -3,7 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { ExcelComponent } from './excel/excel.component';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ExcelComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
