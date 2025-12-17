@@ -43,16 +43,58 @@
   <section *ngIf="importedData && importedData.length > 0" class="excel-section">
     <h3>Imported Data ({{ importedData.length }} rows)</h3>
     
-    <button 
-      (click)="clearImportedData()" 
-      class="btn btn-tertiary"
-      aria-label="Clear imported data"
-    >
-      Clear Data
-    </button>
+    <div class="data-actions">
+      <button 
+        (click)="clearImportedData()" 
+        class="btn btn-tertiary"
+        aria-label="Clear imported data"
+      >
+        Clear Data
+      </button>
+      
+      <button 
+        *ngIf="!editMode"
+        (click)="enableEdit()" 
+        class="btn btn-primary"
+        aria-label="Edit imported data"
+      >
+        Edit Data
+      </button>
+      
+      <button 
+        *ngIf="!editMode"
+        (click)="exportEditedData()" 
+        class="btn btn-secondary"
+        aria-label="Export imported data to Excel"
+      >
+        Export Data
+      </button>
+      
+      <button 
+        *ngIf="editMode"
+        (click)="saveEdit()" 
+        class="btn btn-success"
+        aria-label="Save changes to data"
+      >
+        Save Changes
+      </button>
+      
+      <button 
+        *ngIf="editMode"
+        (click)="cancelEdit()" 
+        class="btn btn-danger"
+        aria-label="Cancel editing and discard changes"
+      >
+        Cancel
+      </button>
+    </div>
+    
+    <div *ngIf="editMode" class="edit-mode-indicator" role="status">
+      <strong>Edit Mode</strong> - Make your changes below and click "Save Changes" to save
+    </div>
     
     <div class="table-wrapper">
-      <table class="data-table" aria-label="Imported Excel data">
+      <table class="data-table" [class.edit-table]="editMode" aria-label="Imported Excel data">
         <thead>
           <tr>
             <th *ngFor="let header of importedHeaders" scope="col">
@@ -61,9 +103,27 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let row of importedData; let i = index" [attr.aria-rowindex]="i + 2">
-            <td *ngFor="let header of importedHeaders">{{ row[header] }}</td>
-          </tr>
+          <!-- View Mode -->
+          <ng-container *ngIf="!editMode">
+            <tr *ngFor="let row of importedData; let i = index" [attr.aria-rowindex]="i + 2">
+              <td *ngFor="let header of importedHeaders">{{ row[header] }}</td>
+            </tr>
+          </ng-container>
+          
+          <!-- Edit Mode -->
+          <ng-container *ngIf="editMode">
+            <tr *ngFor="let row of editedData; let i = index" [attr.aria-rowindex]="i + 2" class="edit-row">
+              <td *ngFor="let header of importedHeaders" [class.edited-cell]="isCellEdited(i, header)">
+                <input 
+                  type="text" 
+                  [(ngModel)]="row[header]"
+                  (change)="onCellChange(i, header, row[header])"
+                  class="cell-input"
+                  [attr.aria-label]="'Edit ' + header + ' for row ' + (i + 1)"
+                />
+              </td>
+            </tr>
+          </ng-container>
         </tbody>
       </table>
     </div>

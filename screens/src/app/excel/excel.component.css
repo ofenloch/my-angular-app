@@ -194,4 +194,97 @@ h3 {
   .data-table td {
     padding: 0.5rem;
   }
+
+  .data-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+  }
 }
+
+/* Data Actions - Edit/Export Buttons */
+.data-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.btn-success {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: #1e7e34;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #c82333;
+}
+
+/* Edit Mode Indicator */
+.edit-mode-indicator {
+  padding: 0.75rem 1rem;
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+/* Edit Mode Table */
+.edit-table {
+  background-color: #fffbf0;
+}
+
+.edit-row {
+  background-color: #f0f8ff;
+}
+
+.edit-row:hover {
+  background-color: #e6f2ff;
+}
+
+/* Edit Cells */
+.edited-cell {
+  background-color: #fff5e1;
+  border-left: 3px solid #ff9800;
+}
+
+.cell-input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.cell-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+  background-color: #ffffff;
+}
+
+.edited-cell .cell-input {
+  background-color: #fffacd;
+}
+
+.edited-cell .cell-input:focus {
+  background-color: #ffffff;
+  border-color: #ff9800;
+  box-shadow: 0 0 0 2px rgba(255, 152, 0, 0.25);
+}
+
