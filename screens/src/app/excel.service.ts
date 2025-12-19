@@ -68,18 +68,27 @@ export class ExcelService {
     });
   }
   
-  generateExcel(data: any[], fileName: string): void {
-    // The generateExcel method in your ExcelService takes an array of objects (data) and 
-    // a string (fileName), and generates an Excel (.xlsx) file from that data, which is 
-    // then automatically downloaded to the user's browser.
+  /**
+   * Generates an Excel file from the provided data array
+   * @param data - Array of objects to export
+   * @param fileName - Name of the output file (without extension)
+   * @returns true if file was generated, false if no data to export
+   */
+  generateExcel(data: any[], fileName: string): boolean {
+    if (!data || data.length === 0) {
+      return false; // No data to export
+    }
+    
     const workbook = new ExcelJS.Workbook();
     const worksheet = workbook.addWorksheet('Sheet 1');
+    
     // Add headers
     const headers = Object.keys(data[0]);
     const headerRow = worksheet.addRow(headers);
     headerRow.eachCell((cell) => {
       cell.font = { bold: true };
     });
+    
     // Add data
     data.forEach((item) => {
       const row: any[] = [];
@@ -88,11 +97,14 @@ export class ExcelService {
       });
       worksheet.addRow(row);
     });
+    
     // Save the workbook to a blob
     workbook.xlsx.writeBuffer().then((buffer) => {
       const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
       saveAs(blob, `${fileName}.xlsx`);
     });
+    
+    return true;
   } // generateExcel
 
 }
