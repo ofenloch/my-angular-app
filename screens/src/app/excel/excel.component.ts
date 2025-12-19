@@ -28,7 +28,14 @@ export class ExcelComponent {
   constructor(private excelService: ExcelService, private http: HttpClient) {}
   
   exportToExcel(): void {
-    this.excelService.generateExcel(this.data, 'user_data');
+    if (this.data === null || this.data.length === 0) {
+      alert('No data available to export.');
+      return;
+    }
+    const success = this.excelService.generateExcel(this.data, 'user_data');
+    if (!success) {
+      alert('Error exporting data to Excel.');
+    }
   }
   
   onFileSelected(event: Event): void {
@@ -74,15 +81,15 @@ export class ExcelComponent {
   /**
    * Load XLSX file from assets folder
    */
-  async loadFromAssets(): Promise<void> {
+  async loadFromAssets(URI: string): Promise<void> {
     this.isLoading = true;
     this.errorMessage = null;
-    
+    console.log('Loading file from assets: ' + URI);
     try {
-      const blob = await this.http.get('assets/template_employees.xlsx', { responseType: 'blob' }).toPromise();
+      const blob = await this.http.get(URI, { responseType: 'blob' }).toPromise();
       
       if (!blob) {
-        throw new Error('File not found');
+        throw new Error('File not found: ' + URI);
       }
       
       const arrayBuffer = await blob.arrayBuffer();
@@ -157,6 +164,9 @@ export class ExcelComponent {
    */
   exportEditedData(): void {
     const dataToExport = this.editMode ? this.editedData : this.importedData;
-    this.excelService.generateExcel(dataToExport, 'edited_data');
+    const success = this.excelService.generateExcel(dataToExport, 'edited_data');
+    if (!success) {
+      alert('No data available to export.');
+    }
   }
 }
