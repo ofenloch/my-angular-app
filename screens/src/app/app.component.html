@@ -333,6 +333,11 @@
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
 
-<app-excel></app-excel>
-
-<router-outlet />
+<mat-tab-group>
+  <mat-tab label="Excel Tools">
+    <app-excel></app-excel>
+  </mat-tab>
+  <mat-tab label="Settings">
+    <app-settings></app-settings>
+  </mat-tab>
+</mat-tab-group>
